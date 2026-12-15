@@ -2811,6 +2811,55 @@
           if (best) place(best.day, e, best.s); else left.push(e);
         });
 
+        // 2b) 同類型排不上時，改用 Tabelog 高的（同分再比 Google）替換已排入的同類型
+        const better = (a, b) => (a.t - b.t) || (a.g - b.g);
+        function unplace(day, e, s) {
+          day.slots[s] = day.slots[s].filter((x) => x !== e); day.used--;
+          if ('BLCDXN'.indexOf(s) !== -1) delete day.genres[e.pm.genre];
+          const zi = day.zones.indexOf(e.pm.zone); if (zi !== -1) day.zones.splice(zi, 1);
+          e.placed = false;
+        }
+        function tryPlace(e) {
+          let best = null;
+          days.forEach((day) => {
+            e.pm.slots.split('').forEach((s) => {
+              if (s === 'S') s = 'M';
+              if (!fits(day, e, s)) return;
+              const c = cost(day, e, s);
+              if (!best || c < best.c) best = { day, s, c };
+            });
+          });
+          if (best) { place(best.day, e, best.s); return true; }
+          return false;
+        }
+        for (let guard = 0; guard < 40; guard++) {
+          const waiting = left.filter((u) => !u.placed && u.pm.slots !== 'T' && u.pm.slots !== 'H' && (u.t || u.g)).sort((a, b) => better(b, a));
+          let swapped = false;
+          for (const u of waiting) {
+            let target = null;
+            days.forEach((day) => {
+              Object.keys(day.slots).forEach((s) => {
+                day.slots[s].forEach((p) => {
+                  if (p.fill || p.pm.genre !== u.pm.genre || u.pm.slots.indexOf(s) === -1) return;
+                  if (u.pm.closed.indexOf(day.d.wd) !== -1 || better(u, p) <= 0) return;
+                  if (!target || better(target.p, p) > 0) target = { day, s, p };
+                });
+              });
+            });
+            if (!target) continue;
+            unplace(target.day, target.p, target.s);
+            if (!fits(target.day, u, target.s)) { place(target.day, target.p, target.s); continue; }
+            place(target.day, u, target.s);
+            left.splice(left.indexOf(u), 1);
+            target.p.bumped = true;
+            if (!tryPlace(target.p)) left.push(target.p);
+            swapped = true;
+            break;
+          }
+          if (!swapped) break;
+        }
+        left.sort(rank);
+
         // 3) 午餐、晚餐空著的，用還沒人投的高分餐廳補位
         const spare = ents.filter((e) => !e.votes && e.it.cat === '餐廳');
         days.forEach((day) => {
@@ -2911,7 +2960,7 @@
         const note = document.getElementById('plan-note');
         if (note) {
           const voted = st.items.filter((it) => visibleMembers(it).length).length;
-          note.innerHTML = '這份草案依願望清單<b>票數</b>自動排：票數高的先排，同票看 Tabelog 分數；已避開公休日，同一天盡量排在相近區域。午晚餐沒人投的時段，用還沒投票的高分餐廳補位。目前有 ' + voted + ' 個項目有人投票' + (st.dirty ? '（含你尚未儲存的選擇）' : '') + '，投票更新後這裡會跟著變。';
+          note.innerHTML = '這份草案依願望清單<b>票數</b>自動排：票數高的先排，同票看 Tabelog 分數；同類型（例如兩間壽司）搶不到位子時，改排 Tabelog 較高的，同分再比 Google；已避開公休日，同一天盡量排在相近區域。午晚餐沒人投的時段，用還沒投票的高分餐廳補位。目前有 ' + voted + ' 個項目有人投票' + (st.dirty ? '（含你尚未儲存的選擇）' : '') + '，投票更新後這裡會跟著變。';
         }
         const lf = document.getElementById('plan-left');
         if (lf) {
