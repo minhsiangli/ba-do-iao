@@ -1180,6 +1180,11 @@
   .wl-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 
+
+  .wl-export { border-left: 4px solid var(--accent-terracotta); background: var(--bg-callout); }
+  .wl-export-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wl-btn-dark { background: var(--text-charcoal); color: #FAF7F2; border: none; border-radius: 6px; padding: 8px 16px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .wl-btn-dark:hover { background: var(--accent-terracotta); }
   body.wl-mode .btn-print { display: none; }
   @media (max-width: 720px) {
     .sticky-nav { padding: 10px 14px; }
@@ -1256,7 +1261,7 @@
     <div class="wish-cta no-print">
       <div>
         <strong>還沒定案！先投票：想吃、想逛、想去哪？</strong>
-        <span>民祥・QQ・潮哥・老王，各自勾選 69 個餐廳、逛街購物與景點，即時看統計結果。</span>
+        <span>民祥・QQ・潮哥・老王，各自勾選 77 個餐廳、逛街購物與景點，即時看統計結果。</span>
       </div>
       <a href="#wishlist">前往願望清單 →</a>
     </div>
@@ -2366,10 +2371,10 @@
      * 留空時為離線預覽模式，選擇只存在這台裝置的瀏覽器裡。
      */
     const WISHLIST_CONFIG = {
-      SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxUPsbkUgqT2gl8XtY7IPf4i1la2WkjylWssACHWYvDtMajopmaI9TRZKEAtmjmH3gN/exec',
+      SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxIE5lIZwcMhYMYhWI0mKROeRnWuJkqsloiaHDKrvQOeAFmVa219uLLklv-993L6Srn/exec',
       MEMBERS: ['民祥', 'QQ', '潮哥', '老王']
     };
-    const WISHLIST_SEED = [{"id": "D01", "cat": "餐廳", "name": "藁焼 みかん（藁燒 Mikan）", "area": "春吉・渡邊通｜七隈線→渡辺通＋步行 8 分", "note": "★天本推薦・朋友大力推薦｜草案 3/10 晚餐｜稻草炙燒鰹魚、土鍋飯，高級小料理吃到飽足；預算 ¥8千–1.2萬", "remind": "週日／不定休｜僅電話預約，優先搶位（可請飯店禮賓代訂）；備註不吃蝦蟹"}, {"id": "D02", "cat": "餐廳", "name": "三原豆腐店 本店", "area": "西中洲｜七隈線→天神南＋步行 7 分", "note": "朋友大力推薦｜草案 3/8 晚餐｜創意豆腐居酒屋：幻之厚揚、生湯葉，日本酒選得很強；預算 ¥5千–7千", "remind": "週日休｜TableCheck；注意本店與二階不同"}, {"id": "D03", "cat": "餐廳", "name": "Yorgo", "area": "大名・赤坂｜空港線→赤坂＋步行 5 分", "note": "★天本推薦・朋友大力推薦｜草案 3/11 晚餐｜法式餐酒館：海膽馬鈴薯、半熟牛菲力炸排；預算 ¥8千–1萬", "remind": "無固定休｜TableCheck"}, {"id": "D04", "cat": "餐廳", "name": "豚そば 月や 本店", "area": "中洲・川端｜空港線→中洲川端／飯店步行 18 分", "note": "朋友大力推薦｜草案 3/8 宵夜｜清湯不臭的透明豚骨拉麵，醒酒必吃；預算 ¥1千–1.5千；19:00–02:30", "remind": "週日休｜現場候位；勿與博多站醬油拉麵分店混淆"}, {"id": "D05", "cat": "餐廳", "name": "赤坂 藤田", "area": "大名・赤坂｜空港線→赤坂 2 號出口＋步行 2 分", "note": "朋友大力推薦｜草案 3/12 午餐｜板前割烹＋燒酎；午 12:00／晚 18:00、19:30 兩輪；預算 ¥1.5萬–2萬＋", "remind": "不定休｜僅 9 席，本人直接聯繫；服務費 10%；取消 7 日內 20%、3 日內 50%、1 日內 100%；勿噴香水"}, {"id": "D06", "cat": "餐廳", "name": "百薬 日本酒 Bar", "area": "春吉・渡邊通｜七隈線→天神南＋步行 6 分", "note": "朋友具名推薦・原行程 Day3｜草案 3/10 續攤｜常備百款以上日本酒，可點 3 種品飲組；店內沒有正餐；預算 ¥2千–5千", "remind": "不定休（舊資料寫週一休），先確認｜外食規則先問"}, {"id": "D07", "cat": "餐廳", "name": "ワイン食堂 根 今泉店", "area": "天神・今泉｜七隈線→天神南＋步行 8 分", "note": "朋友具名推薦｜草案 3/10 午餐｜自然派葡萄酒、尾崎牛、赤牛；午 ¥1.5千起／晚 ¥5千–8千", "remind": "原則無休｜官網／食べログ；座位費約 ¥330"}, {"id": "D08", "cat": "餐廳", "name": "牡蠣と日本酒", "area": "中洲・川端・住吉｜飯店步行約 12 分", "note": "朋友分享｜草案 3/12 晚餐｜唐泊牡蠣、日本酒飲比；預算 ¥4千–6千", "remind": "週一、週二休｜三–五 17:30 起、六日 13:00 起；ぐるなび／電話"}, {"id": "D09", "cat": "餐廳", "name": "安兵衛", "area": "西中洲｜七隈線→天神南＋步行 6 分", "note": "朋友分享｜草案 3/12 續攤備案｜昭和老店關東煮居酒屋；預算 ¥3千–4千", "remind": "週日休｜18:00–23:00；準備現金"}, {"id": "D10", "cat": "餐廳", "name": "幻珠（麗思卡爾頓 18F）", "area": "大名・天神｜空港線→天神＋步行 8 分", "note": "朋友分享｜草案 3/11 午餐｜會席／鮨／鐵板燒，午餐較划算；午 ¥1萬起／晚 ¥2萬起", "remind": "公休待確認｜官網／TableCheck"}, {"id": "D11", "cat": "餐廳", "name": "Oro", "area": "春吉・渡邊通｜七隈線→天神南＋步行 7 分", "note": "朋友分享｜義式餐酒館：披薩、義大利麵；預算 ¥4千–6千", "remind": "週一休｜18:00–23:30；午餐待確認"}, {"id": "D12", "cat": "餐廳", "name": "Notime Mixology Bar", "area": "春吉・渡邊通｜七隈線→天神南＋步行 6 分", "note": "朋友分享｜草案 3/10 下午茶｜創意調酒、無酒精調酒、夜間聖代，下午也能去；預算 ¥2.5千–3.5千", "remind": "不定休｜14:00–01:00"}, {"id": "D13", "cat": "餐廳", "name": "マッチョマッチョ 福岡店", "area": "西中洲｜七隈線→天神南＋步行 6 分", "note": "朋友未親訪，聽說很好玩｜草案 3/8 續攤｜娛樂酒吧；入場 ¥1,000＋60 分 ¥3,000＋稅及服務費", "remind": "原則無休｜19:00–01:00；加點前先確認價格"}, {"id": "D14", "cat": "餐廳", "name": "もつ鍋 やましょう 博多本店", "area": "春吉｜七隈線→天神南 6 號出口＋步行 5 分", "note": "★天本推薦｜草案 3/9 晚餐｜醬油／味噌牛腸鍋、黑豬白菜鍋；預算 ¥4千–6千", "remind": "依公告｜官網訂位；座位費 ¥450 未稅"}, {"id": "D15", "cat": "餐廳", "name": "焼肉 大東園 本店", "area": "中洲・住吉｜七隈線→櫛田神社前／飯店步行 15 分", "note": "★天本推薦｜草案 3/13 午餐｜和牛燒肉、冷麵；午 ¥2千起／晚 ¥6千起", "remind": "無固定休｜官網；個室另收 10%；本店非祇園亭"}, {"id": "D16", "cat": "餐廳", "name": "焼とりの八兵衛 天神店", "area": "天神・今泉｜七隈線→天神南＋步行 9 分", "note": "★天本推薦｜草案 3/12 續攤｜博多串燒：豬五花串、豌豆串炸；預算 ¥3.5千起", "remind": "無固定休｜17:00–24:00（LO 23:30）"}, {"id": "D17", "cat": "餐廳", "name": "屋台 紀文", "area": "中洲｜空港線→中洲川端／飯店步行 18 分", "note": "★天本爸媽推薦｜草案 3/11 續攤｜關東煮／烤物屋台，價格偏高，像里程碑淺嚐即可", "remind": "不定休、週三可能沒開；雨天可能停業｜現金；先禮貌詢問能否入座"}, {"id": "D18", "cat": "餐廳", "name": "炉端ノいとおかし", "area": "六本松｜七隈線直達六本松＋步行 2 分", "note": "★天本推薦｜草案 3/10 早餐｜全吧台炭火爐端燒早餐：烤魚、釜飯；預算 ¥2.5千–4.5千", "remind": "08:00–14:00｜TableCheck 完全預約、50 分鐘制；遲到 15 分視為取消"}, {"id": "D19", "cat": "餐廳", "name": "博多もつ鍋 前田屋 総本店", "area": "博多・住吉｜飯店步行約 4 分", "note": "原行程 Day1 晚餐｜招牌味噌牛腸鍋、呼子活花枝刺身", "remind": "官網／Tabelog 線上訂位（前 1 個月開放）"}, {"id": "D20", "cat": "餐廳", "name": "吟醸酒肆 ネッスンドルマ（Nessun Dorma）", "area": "西中洲｜飯店計程車約 5 分", "note": "原行程 Day1 清酒｜純飲職人清酒 Bar，不賣啤酒燒酎、全面禁菸", "remind": "週日休｜現場候位，可當日電話確認"}, {"id": "D21", "cat": "餐廳", "name": "牛タン焼専門店 ヨコマサ（Yokomasa）", "area": "天神・大名", "note": "原行程 Day2 午餐｜炭烤厚切牛舌定食、牛尾湯", "remind": "現場排隊｜建議 12:30 前抵達"}, {"id": "D22", "cat": "餐廳", "name": "sakebar 福蔵（1F）／さが蔵（2F）", "area": "西中洲｜渡邊通步行約 6 分", "note": "原行程 Day2 清酒｜1F 福岡縣地酒、2F 佐賀縣 50 款以上銘酒，英文酒單友善", "remind": "線上或現場入店"}, {"id": "D23", "cat": "餐廳", "name": "博多 鮨 まつもと（或 鮨 貴山）", "area": "博多・中洲｜飯店步行 8–12 分", "note": "原行程 Day3 午餐｜江戶前壽司午間 Omakase", "remind": "官網／一休｜備註不吃蝦蟹（エビ・カニ NG）"}, {"id": "D24", "cat": "餐廳", "name": "焼き鳥 貴", "area": "高砂・藥院｜飯店計程車約 6 分", "note": "原行程 Day3 晚餐｜2026 燒鳥百名店，精品炭火燒鳥配日本酒、葡萄酒", "remind": "TableCheck（有繁中介面）"}, {"id": "D25", "cat": "餐廳", "name": "Pizzeria Da Gaetano", "area": "藥院・大名", "note": "原行程 Day4 午餐｜拿坡里認證窯烤披薩百名店", "remind": "週一休｜一休／電話；避開甲殼類口味"}, {"id": "D26", "cat": "餐廳", "name": "PRINCE of the FRUIT", "area": "藥院｜大名步行約 5 分", "note": "原行程 Day4 下午茶｜水果聖代專門店，3 月甘王草莓聖代", "remind": "週二休｜現場候位，避開 14:00–15:30"}, {"id": "D27", "cat": "餐廳", "name": "焼肉 仁", "area": "中洲｜大名計程車約 6 分", "note": "原行程 Day4 晚餐｜獨立包廂九州和牛、稀有部位拼盤", "remind": "ぐるなび／電話"}, {"id": "D28", "cat": "餐廳", "name": "Bar Oscar", "area": "大名", "note": "原行程 Day4 調酒｜50 Best Discovery 入選，Hard Shake、甘王草莓特調", "remind": "週日、週二休｜現場候位"}, {"id": "D29", "cat": "餐廳", "name": "八ちゃんラーメン（Hacchan）", "area": "藥院", "note": "原行程 Day4 宵夜備案｜2026 拉麵百名店豚骨拉麵", "remind": "現場排隊"}, {"id": "D30", "cat": "餐廳", "name": "博多一双 博多駅東本店", "area": "博多站筑紫口步行約 5 分", "note": "原行程 Day5 午餐｜招牌泡沫「豚骨卡布奇諾」拉麵", "remind": "現場排隊｜門口食券機"}, {"id": "D31", "cat": "餐廳", "name": "鮨 水魚", "area": "春吉・中洲｜飯店步行約 10 分", "note": "原行程 Day5 晚餐｜江戶前壽司宴席 × 日本酒 Pairing", "remind": "一休／HotPepper｜備註不吃蝦蟹"}, {"id": "D32", "cat": "餐廳", "name": "日本酒バー 湊 〜Sou〜", "area": "中洲", "note": "原行程 Day5 清酒｜隱密唎酒師 Bar，營業到凌晨 5 點", "remind": "週日休｜現場候位"}, {"id": "D33", "cat": "餐廳", "name": "ラーメン内田家", "area": "博多駅前｜飯店步行約 3 分", "note": "原行程 Day6 午餐｜吉村家直系橫濱家系拉麵", "remind": "現場排隊｜週六 11:15 開門前到"}, {"id": "D34", "cat": "餐廳", "name": "住吉酒販 博多駅店", "area": "博多站 DEITOS 1F｜飯店步行約 4 分", "note": "原行程 Day6 清酒｜角打ち立飲，四種地酒試飲枡，順便買清酒伴手禮", "remind": "現場立飲"}, {"id": "S01", "cat": "逛街購物", "name": "Chrome Hearts", "area": "大名北側｜赤坂站步行約 6 分", "note": "銀飾、皮革、精品街頭｜十字架項鍊、戒指、皮夾", "remind": "平日 12:00–20:00、週末 11:00 起｜熱門款庫存不定"}, {"id": "S02", "cat": "逛街購物", "name": "NEIGHBORHOOD（機場店）", "area": "福岡機場國際線 3F 出境免稅區", "note": "草案 3/13 出境後｜美式機車、軍裝；SAVAGE 丹寧、軍風夾克", "remind": "出境審查後才進得去｜款式尺寸不一定齊，市區可先到 HOODS 看"}, {"id": "S03", "cat": "逛街購物", "name": "CHERRY", "area": "大名中段", "note": "福岡代表性高端選物，獨家聯名膠囊系列", "remind": "週三休（3/10 不要排）｜12:00–19:00（參考）"}, {"id": "S04", "cat": "逛街購物", "name": "KAPITAL", "area": "大名中段｜天神南站步行約 8 分", "note": "岡山丹寧、Boro 拼布、笑臉針織", "remind": "11:00–20:00｜單價高，試穿時間多留一點"}, {"id": "S05", "cat": "逛街購物", "name": "HUMAN MADE", "area": "大名中段｜天神站步行約 8 分", "note": "NIGO 復古街頭：愛心 Logo T、刺繡外套、生活雜貨", "remind": "11:00–19:00｜與 nanamica、TNF 相鄰"}, {"id": "S06", "cat": "逛街購物", "name": "SOPH.", "area": "藥院｜薬院站步行約 3 分", "note": "草案 3/10｜SOPHNET.、F.C.Real Bristol 機能男裝", "remind": "11:00–19:00（參考）｜離大名較遠，搭配藥院行程"}, {"id": "S07", "cat": "逛街購物", "name": "N.HOOLYWOOD", "area": "天神｜ONE FUKUOKA BLDG.，天神站直結", "note": "草案 3/10｜尾花大輔軍裝解構剪裁", "remind": "平日 11:00–20:00、週末 10:00 起｜可順逛商場"}, {"id": "S08", "cat": "逛街購物", "name": "WIND AND SEA", "area": "大名南側｜赤坂站步行約 3 分", "note": "草案 3/11｜SEA Logo 休閒街頭、福岡限定色", "remind": "11:00–19:00｜離赤坂站最近，適合當起點"}, {"id": "S09", "cat": "逛街購物", "name": "Nigel Cabourn", "area": "大名南側", "note": "英式軍裝、工裝復刻", "remind": "週三休（3/10 不要排）｜11:00–19:00"}, {"id": "S10", "cat": "逛街購物", "name": "Supreme", "area": "大名北側｜赤坂站步行約 5 分", "note": "Box Logo、當季聯名", "remind": "11:00–20:00｜新品發售日可能排隊"}, {"id": "S11", "cat": "逛街購物", "name": "HYSTERIC GLAMOUR", "area": "大名北側｜赤坂站步行約 5 分", "note": "搖滾印花、復古丹寧", "remind": "11:00–20:00｜與 Supreme 同街區"}, {"id": "S12", "cat": "逛街購物", "name": "Carhartt WIP", "area": "大名南側｜天神南站步行約 8 分", "note": "Detroit 夾克、Double Knee 工裝褲", "remind": "11:00–20:00｜與 Nigel Cabourn 同區塊"}, {"id": "S13", "cat": "逛街購物", "name": "A BATHING APE", "area": "大名北側｜赤坂站步行約 6 分", "note": "猿人頭迷彩、Shark 連帽外套", "remind": "11:00–19:00｜19:00 關門，排下午前段"}, {"id": "S14", "cat": "逛街購物", "name": "HOODS（NEIGHBORHOOD・WTAPS）", "area": "大名北側｜赤坂站步行約 6 分", "note": "NEIGHBORHOOD × WTAPS 雙品牌", "remind": "11:00–19:00（參考）｜與 BAPE 相鄰"}, {"id": "S15", "cat": "逛街購物", "name": "nanamica", "area": "大名中段｜天神站步行約 8 分", "note": "GORE-TEX 機能時裝，北面紫標在這間", "remind": "11:00–19:00"}, {"id": "S16", "cat": "逛街購物", "name": "THE NORTH FACE", "area": "大名中段｜天神站步行約 8 分", "note": "戶外機能、日本限定款", "remind": "11:00–21:00（參考）｜營業較晚，可排當天最後"}, {"id": "S17", "cat": "逛街購物", "name": "STÜSSY", "area": "天神｜天神站步行約 5 分", "note": "草案 3/10｜美式滑板街頭、福岡 Chapter 限定款", "remind": "11:00–19:00｜與 LHP 步行 2–3 分"}, {"id": "S18", "cat": "逛街購物", "name": "LHP", "area": "天神｜天神站步行約 4 分", "note": "草案 3/10｜前衛街頭多品牌選物", "remind": "11:00–20:00（參考）"}, {"id": "S19", "cat": "逛街購物", "name": "BEAMS", "area": "博多站 AMU PLAZA 直結", "note": "草案 3/8、3/13｜日系選物、BEAMS PLUS", "remind": "10:00–20:00｜天神 PARCO 2/28 閉館，改去博多站"}, {"id": "S20", "cat": "逛街購物", "name": "FREAK'S STORE", "area": "博多站 AMU PLAZA 直結", "note": "草案 3/8、3/13｜美式休閒、戶外聯名", "remind": "10:00–20:00｜天神 PARCO 2/28 閉館，改去博多站"}, {"id": "S21", "cat": "逛街購物", "name": "博多運河城 Canal City", "area": "飯店步行約 8 分", "note": "原行程 Day5 下午｜服飾、球鞋、雜貨，整點水舞秀", "remind": ""}, {"id": "S22", "cat": "逛街購物", "name": "博多站伴手禮（博多阪急 B1・AMU PLAZA・DEITOS）", "area": "博多站｜飯店步行約 4 分", "note": "原行程 Day6・草案 3/13｜明太子、甘王草莓禮盒、九州清酒（田中六五）", "remind": "週六人潮多，10:00 開門先買"}, {"id": "S23", "cat": "逛街購物", "name": "天神地下街", "area": "天神", "note": "草案 3/12 補逛備案｜雨天也好逛的地下商店街", "remind": ""}, {"id": "A01", "cat": "景點", "name": "日田站・里維兵長銅像", "area": "日田｜高速巴士ひた號 博多→日田約 1 小時 50 分（單程最高 ¥1,980）", "note": "進擊的巨人巡禮・草案 3/9｜站前拍照，觀光案內所集合；日田一日遊兩人約 ¥34,500（不含餐飲）", "remind": "免費｜回程巴士先查詢並預約"}, {"id": "A02", "cat": "景點", "name": "大山水壩・三人銅像", "area": "日田｜日田站車程約 20 分", "note": "進擊的巨人巡禮・草案 3/9｜少年期艾連、米卡莎、阿爾敏銅像", "remind": "觀光計程車需向日田市觀光協會預約（基本 ¥15,400）"}, {"id": "A03", "cat": "景點", "name": "山丘上的樹（田来原美しい森づくり公園）", "area": "日田｜大山水壩再約 15 分", "note": "進擊的巨人巡禮・草案 3/9｜動畫經典場景", "remind": "包車含此站為 ¥22,660"}, {"id": "A04", "cat": "景點", "name": "進擊的巨人博物館 本館", "area": "日田｜再約 25 分", "note": "進擊的巨人巡禮・草案 3/9｜原畫、作者手記、作畫桌", "remind": "門票 ¥500"}, {"id": "A05", "cat": "景點", "name": "進擊的巨人博物館 ANNEX", "area": "日田｜再約 20 分", "note": "進擊的巨人巡禮・草案 3/9｜沉浸式漫畫展、限定商品", "remind": "門票 ¥700｜結束後計程車回日田站"}, {"id": "A06", "cat": "景點", "name": "豆田町散步＋日田炒麵", "area": "日田", "note": "草案 3/9｜老街散步、吃在地日田炒麵", "remind": "時間足夠再逛"}, {"id": "A07", "cat": "景點", "name": "太宰府天滿宮", "area": "天神搭西鐵約 35 分", "note": "原行程 Day2｜表參道現烤梅枝餅，3 月初有機會看到晚開梅花", "remind": "平日早上人最少"}, {"id": "A08", "cat": "景點", "name": "大濠公園", "area": "六本松步行約 15 分／空港線大濠公園站", "note": "原行程 Day3・草案 3/10｜環湖散步、湖畔咖啡", "remind": ""}, {"id": "A09", "cat": "景點", "name": "糸島夫婦岩", "area": "博多／天神車程約 45 分", "note": "原行程 Day3 備選｜半日海景", "remind": "看天氣決定"}, {"id": "A10", "cat": "景點", "name": "LaLaport 福岡・實體大鋼彈", "area": "博多站搭巴士約 15–20 分", "note": "原行程 Day5｜1:1 比例鋼彈立像合影，可順逛商場", "remind": ""}, {"id": "A11", "cat": "景點", "name": "住吉神社", "area": "飯店步行約 6 分", "note": "原行程 Day5 備選｜千年古社，靜謐參拜", "remind": ""}, {"id": "A12", "cat": "景點", "name": "櫛田神社・川端商店街", "area": "飯店步行約 12 分", "note": "草案 3/12｜博多總鎮守、山笠裝飾，接著逛老商店街", "remind": ""}];
+    const WISHLIST_SEED = [{"id": "D01", "cat": "餐廳", "name": "藁焼 みかん（藁燒 Mikan）", "area": "春吉・渡邊通｜七隈線→渡辺通＋步行 8 分", "note": "★天本推薦・朋友大力推薦｜草案 3/10 晚餐｜稻草炙燒鰹魚、土鍋飯，高級小料理吃到飽足；預算 ¥8千–1.2萬", "remind": "週日／不定休｜僅電話預約，優先搶位（可請飯店禮賓代訂）；備註不吃蝦蟹"}, {"id": "D02", "cat": "餐廳", "name": "三原豆腐店 本店", "area": "西中洲｜七隈線→天神南＋步行 7 分", "note": "朋友大力推薦｜草案 3/8 晚餐｜創意豆腐居酒屋：幻之厚揚、生湯葉，日本酒選得很強；預算 ¥5千–7千", "remind": "週日休｜TableCheck；注意本店與二階不同"}, {"id": "D03", "cat": "餐廳", "name": "Yorgo", "area": "大名・赤坂｜空港線→赤坂＋步行 5 分", "note": "★天本推薦・朋友大力推薦｜草案 3/11 晚餐｜法式餐酒館：海膽馬鈴薯、半熟牛菲力炸排；預算 ¥8千–1萬", "remind": "無固定休｜TableCheck"}, {"id": "D04", "cat": "餐廳", "name": "豚そば 月や 本店", "area": "中洲・川端｜空港線→中洲川端／飯店步行 18 分", "note": "朋友大力推薦｜草案 3/8 宵夜｜清湯不臭的透明豚骨拉麵，醒酒必吃；預算 ¥1千–1.5千；19:00–02:30", "remind": "週日休｜現場候位；勿與博多站醬油拉麵分店混淆"}, {"id": "D05", "cat": "餐廳", "name": "赤坂 藤田", "area": "大名・赤坂｜空港線→赤坂 2 號出口＋步行 2 分", "note": "朋友大力推薦｜草案 3/12 午餐｜板前割烹＋燒酎；午 12:00／晚 18:00、19:30 兩輪；預算 ¥1.5萬–2萬＋", "remind": "不定休｜僅 9 席，本人直接聯繫；服務費 10%；取消 7 日內 20%、3 日內 50%、1 日內 100%；勿噴香水"}, {"id": "D06", "cat": "餐廳", "name": "百薬 日本酒 Bar", "area": "春吉・渡邊通｜七隈線→天神南＋步行 6 分", "note": "朋友具名推薦・原行程 Day3｜草案 3/10 續攤｜常備百款以上日本酒，可點 3 種品飲組；店內沒有正餐；預算 ¥2千–5千", "remind": "不定休（舊資料寫週一休），先確認｜外食規則先問"}, {"id": "D07", "cat": "餐廳", "name": "ワイン食堂 根 今泉店", "area": "天神・今泉｜七隈線→天神南＋步行 8 分", "note": "朋友具名推薦｜草案 3/10 午餐｜自然派葡萄酒、尾崎牛、赤牛；午 ¥1.5千起／晚 ¥5千–8千", "remind": "原則無休｜官網／食べログ；座位費約 ¥330"}, {"id": "D08", "cat": "餐廳", "name": "牡蠣と日本酒", "area": "中洲・川端・住吉｜飯店步行約 12 分", "note": "朋友分享｜草案 3/12 晚餐｜唐泊牡蠣、日本酒飲比；預算 ¥4千–6千", "remind": "週一、週二休｜三–五 17:30 起、六日 13:00 起；ぐるなび／電話"}, {"id": "D09", "cat": "餐廳", "name": "安兵衛", "area": "西中洲｜七隈線→天神南＋步行 6 分", "note": "朋友分享｜草案 3/12 續攤備案｜昭和老店關東煮居酒屋；預算 ¥3千–4千", "remind": "週日休｜18:00–23:00；準備現金"}, {"id": "D10", "cat": "餐廳", "name": "幻珠（麗思卡爾頓 18F）", "area": "大名・天神｜空港線→天神＋步行 8 分", "note": "朋友分享｜草案 3/11 午餐｜會席／鮨／鐵板燒，午餐較划算；午 ¥1萬起／晚 ¥2萬起", "remind": "公休待確認｜官網／TableCheck"}, {"id": "D11", "cat": "餐廳", "name": "Oro", "area": "春吉・渡邊通｜七隈線→天神南＋步行 7 分", "note": "朋友分享｜義式餐酒館：披薩、義大利麵；預算 ¥4千–6千", "remind": "週一休｜18:00–23:30；午餐待確認"}, {"id": "D12", "cat": "餐廳", "name": "Notime Mixology Bar", "area": "春吉・渡邊通｜七隈線→天神南＋步行 6 分", "note": "朋友分享｜草案 3/10 下午茶｜創意調酒、無酒精調酒、夜間聖代，下午也能去；預算 ¥2.5千–3.5千", "remind": "不定休｜14:00–01:00"}, {"id": "D13", "cat": "餐廳", "name": "マッチョマッチョ 福岡店", "area": "西中洲｜七隈線→天神南＋步行 6 分", "note": "朋友未親訪，聽說很好玩｜草案 3/8 續攤｜娛樂酒吧；入場 ¥1,000＋60 分 ¥3,000＋稅及服務費", "remind": "原則無休｜19:00–01:00；加點前先確認價格"}, {"id": "D14", "cat": "餐廳", "name": "もつ鍋 やましょう 博多本店", "area": "春吉｜七隈線→天神南 6 號出口＋步行 5 分", "note": "★天本推薦｜草案 3/9 晚餐｜醬油／味噌牛腸鍋、黑豬白菜鍋；預算 ¥4千–6千", "remind": "依公告｜官網訂位；座位費 ¥450 未稅"}, {"id": "D15", "cat": "餐廳", "name": "焼肉 大東園 本店", "area": "中洲・住吉｜七隈線→櫛田神社前／飯店步行 15 分", "note": "★天本推薦｜草案 3/13 午餐｜和牛燒肉、冷麵；午 ¥2千起／晚 ¥6千起", "remind": "無固定休｜官網；個室另收 10%；本店非祇園亭"}, {"id": "D16", "cat": "餐廳", "name": "焼とりの八兵衛 天神店", "area": "天神・今泉｜七隈線→天神南＋步行 9 分", "note": "★天本推薦｜草案 3/12 續攤｜博多串燒：豬五花串、豌豆串炸；預算 ¥3.5千起", "remind": "無固定休｜17:00–24:00（LO 23:30）"}, {"id": "D17", "cat": "餐廳", "name": "屋台 紀文", "area": "中洲｜空港線→中洲川端／飯店步行 18 分", "note": "★天本爸媽推薦｜草案 3/11 續攤｜關東煮／烤物屋台，價格偏高，像里程碑淺嚐即可", "remind": "不定休、週三可能沒開；雨天可能停業｜現金；先禮貌詢問能否入座"}, {"id": "D18", "cat": "餐廳", "name": "炉端ノいとおかし", "area": "六本松｜七隈線直達六本松＋步行 2 分", "note": "★天本推薦｜草案 3/10 早餐｜全吧台炭火爐端燒早餐：烤魚、釜飯；預算 ¥2.5千–4.5千", "remind": "08:00–14:00｜TableCheck 完全預約、50 分鐘制；遲到 15 分視為取消"}, {"id": "D19", "cat": "餐廳", "name": "博多もつ鍋 前田屋 総本店", "area": "博多・住吉｜飯店步行約 4 分", "note": "原行程 Day1 晚餐｜招牌味噌牛腸鍋、呼子活花枝刺身", "remind": "官網／Tabelog 線上訂位（前 1 個月開放）"}, {"id": "D20", "cat": "餐廳", "name": "吟醸酒肆 ネッスンドルマ（Nessun Dorma）", "area": "西中洲｜飯店計程車約 5 分", "note": "原行程 Day1 清酒｜純飲職人清酒 Bar，不賣啤酒燒酎、全面禁菸", "remind": "週日休｜現場候位，可當日電話確認"}, {"id": "D21", "cat": "餐廳", "name": "牛タン焼専門店 ヨコマサ（Yokomasa）", "area": "天神・大名", "note": "原行程 Day2 午餐｜炭烤厚切牛舌定食、牛尾湯", "remind": "現場排隊｜建議 12:30 前抵達"}, {"id": "D22", "cat": "餐廳", "name": "sakebar 福蔵（1F）／さが蔵（2F）", "area": "西中洲｜渡邊通步行約 6 分", "note": "原行程 Day2 清酒｜1F 福岡縣地酒、2F 佐賀縣 50 款以上銘酒，英文酒單友善", "remind": "線上或現場入店"}, {"id": "D23", "cat": "餐廳", "name": "博多 鮨 まつもと（或 鮨 貴山）", "area": "博多・中洲｜飯店步行 8–12 分", "note": "原行程 Day3 午餐｜江戶前壽司午間 Omakase", "remind": "官網／一休｜備註不吃蝦蟹（エビ・カニ NG）"}, {"id": "D24", "cat": "餐廳", "name": "焼き鳥 貴", "area": "高砂・藥院｜飯店計程車約 6 分", "note": "原行程 Day3 晚餐｜2026 燒鳥百名店，精品炭火燒鳥配日本酒、葡萄酒", "remind": "TableCheck（有繁中介面）"}, {"id": "D25", "cat": "餐廳", "name": "Pizzeria Da Gaetano", "area": "藥院・大名", "note": "原行程 Day4 午餐｜拿坡里認證窯烤披薩百名店", "remind": "週一休｜一休／電話；避開甲殼類口味"}, {"id": "D26", "cat": "餐廳", "name": "PRINCE of the FRUIT", "area": "藥院｜大名步行約 5 分", "note": "原行程 Day4 下午茶｜水果聖代專門店，3 月甘王草莓聖代", "remind": "週二休｜現場候位，避開 14:00–15:30"}, {"id": "D27", "cat": "餐廳", "name": "焼肉 仁", "area": "中洲｜大名計程車約 6 分", "note": "原行程 Day4 晚餐｜獨立包廂九州和牛、稀有部位拼盤", "remind": "ぐるなび／電話"}, {"id": "D28", "cat": "餐廳", "name": "Bar Oscar", "area": "大名", "note": "原行程 Day4 調酒｜50 Best Discovery 入選，Hard Shake、甘王草莓特調", "remind": "週日、週二休｜現場候位"}, {"id": "D29", "cat": "餐廳", "name": "八ちゃんラーメン（Hacchan）", "area": "藥院", "note": "原行程 Day4 宵夜備案｜2026 拉麵百名店豚骨拉麵", "remind": "現場排隊"}, {"id": "D30", "cat": "餐廳", "name": "博多一双 博多駅東本店", "area": "博多站筑紫口步行約 5 分", "note": "原行程 Day5 午餐｜招牌泡沫「豚骨卡布奇諾」拉麵", "remind": "現場排隊｜門口食券機"}, {"id": "D31", "cat": "餐廳", "name": "鮨 水魚", "area": "春吉・中洲｜飯店步行約 10 分", "note": "原行程 Day5 晚餐｜江戶前壽司宴席 × 日本酒 Pairing", "remind": "一休／HotPepper｜備註不吃蝦蟹"}, {"id": "D32", "cat": "餐廳", "name": "日本酒バー 湊 〜Sou〜", "area": "中洲", "note": "原行程 Day5 清酒｜隱密唎酒師 Bar，營業到凌晨 5 點", "remind": "週日休｜現場候位"}, {"id": "D33", "cat": "餐廳", "name": "ラーメン内田家", "area": "博多駅前｜飯店步行約 3 分", "note": "原行程 Day6 午餐｜吉村家直系橫濱家系拉麵", "remind": "現場排隊｜週六 11:15 開門前到"}, {"id": "D34", "cat": "餐廳", "name": "住吉酒販 博多駅店", "area": "博多站 DEITOS 1F｜飯店步行約 4 分", "note": "原行程 Day6 清酒｜角打ち立飲，四種地酒試飲枡，順便買清酒伴手禮", "remind": "現場立飲"}, {"id": "D35", "cat": "餐廳", "name": "博多元氣一杯!!（博多元気一杯!!）", "area": "博多區（出發前用 Google 地圖確認位置）", "note": "新增推薦・拉麵｜青色水桶為記號，奶油感的白濁豚骨拉麵", "remind": "營業時間與公休需確認｜現場排隊"}, {"id": "D36", "cat": "餐廳", "name": "Full Full 明太法棍（フルフル）", "area": "天神店：天神 3 丁目，天神站步行約 4 分（另有博多店）", "note": "新增推薦・麵包｜招牌明太子法棍；文章評價外皮酥但偏乾、偏油", "remind": "週二公休｜天神店 10:00–20:00；現場排隊，天神店通常比博多店好排"}, {"id": "D37", "cat": "餐廳", "name": "DACOMECCA（ダコメッカ）", "area": "博多站前 4 丁目，博多站步行約 3 分", "note": "新增推薦・麵包（文章第 1 名）｜Amam Dacotan 姊妹店：番茄明太子法棍、炭烤香腸 Dacomecca Dog；有內用區", "remind": "7:00–19:00｜常排隊但結帳快；內用需點一杯飲料"}, {"id": "D38", "cat": "餐廳", "name": "pain stock 天神店（パンストック）", "area": "天神中央公園內｜中洲川端站步行約 3 分、天神站約 4 分", "note": "新增推薦・麵包（文章第 2 名）｜明太子法棍、濃郁巧克力麵包，和 Coffee County 手沖咖啡同店", "remind": "週一休、每月第 1 和第 3 個週二休（3/8 休、3/9 有開）｜8:00–20:00；限定早餐開店前約 1 小時就排隊"}, {"id": "D39", "cat": "餐廳", "name": "麵屋我ガ 天神店（麺屋我ガ／Gaga）", "area": "今泉 2 丁目，天神・今泉", "note": "新增推薦・拉麵｜熬超過 21 小時、無腥味的奶油感濃厚豚骨，搭特製辣味醬；味玉拉麵人氣第一", "remind": "營業時間需確認｜午、晚尖峰會排隊，但翻桌快"}, {"id": "D40", "cat": "餐廳", "name": "菊鮨（Kiku Zushi）", "area": "春日市｜JR 大野城站步行約 8 分，博多站搭計程車約 30 分起（塞車更久）", "note": "新增推薦｜Tabelog 4.41，預約困難的鮨名店；只做 Omakase，約 10 席；約 ¥2萬–3萬", "remind": "公休資料不一致（週一或週日），需確認｜完全預約制；備註不吃蝦蟹"}, {"id": "D41", "cat": "餐廳", "name": "鮨 近松", "area": "藥院 2 丁目｜七隈線藥院大通站步行約 4 分", "note": "新增推薦｜Tabelog 4.57，福岡頂級鮨店之一；店內禁止拍照；晚 ¥3萬–4萬、午 ¥1.5萬–2萬", "remind": "週一休、週二無午餐，另有不定休｜一休／電話預約；7 日內取消收 100%"}, {"id": "D42", "cat": "餐廳", "name": "鮨 さかい（Sushi Sakai）", "area": "西中洲｜天神南站步行約 10 分、中洲川端站約 13 分", "note": "新增推薦｜Tabelog 4.52；只有一套 Omakase，每人 ¥44,000（含稅）", "remind": "週一、週日休｜完全預約、分場次入座（每場約 2 小時）；電話只在營業日 9:00–16:00 受理；備註不吃蝦蟹"}, {"id": "S01", "cat": "逛街購物", "name": "Chrome Hearts", "area": "大名北側｜赤坂站步行約 6 分", "note": "銀飾、皮革、精品街頭｜十字架項鍊、戒指、皮夾", "remind": "平日 12:00–20:00、週末 11:00 起｜熱門款庫存不定"}, {"id": "S02", "cat": "逛街購物", "name": "NEIGHBORHOOD（機場店）", "area": "福岡機場國際線 3F 出境免稅區", "note": "草案 3/13 出境後｜美式機車、軍裝；SAVAGE 丹寧、軍風夾克", "remind": "出境審查後才進得去｜款式尺寸不一定齊，市區可先到 HOODS 看"}, {"id": "S03", "cat": "逛街購物", "name": "CHERRY", "area": "大名中段", "note": "福岡代表性高端選物，獨家聯名膠囊系列", "remind": "週三休（3/10 不要排）｜12:00–19:00（參考）"}, {"id": "S04", "cat": "逛街購物", "name": "KAPITAL", "area": "大名中段｜天神南站步行約 8 分", "note": "岡山丹寧、Boro 拼布、笑臉針織", "remind": "11:00–20:00｜單價高，試穿時間多留一點"}, {"id": "S05", "cat": "逛街購物", "name": "HUMAN MADE", "area": "大名中段｜天神站步行約 8 分", "note": "NIGO 復古街頭：愛心 Logo T、刺繡外套、生活雜貨", "remind": "11:00–19:00｜與 nanamica、TNF 相鄰"}, {"id": "S06", "cat": "逛街購物", "name": "SOPH.", "area": "藥院｜薬院站步行約 3 分", "note": "草案 3/10｜SOPHNET.、F.C.Real Bristol 機能男裝", "remind": "11:00–19:00（參考）｜離大名較遠，搭配藥院行程"}, {"id": "S07", "cat": "逛街購物", "name": "N.HOOLYWOOD", "area": "天神｜ONE FUKUOKA BLDG.，天神站直結", "note": "草案 3/10｜尾花大輔軍裝解構剪裁", "remind": "平日 11:00–20:00、週末 10:00 起｜可順逛商場"}, {"id": "S08", "cat": "逛街購物", "name": "WIND AND SEA", "area": "大名南側｜赤坂站步行約 3 分", "note": "草案 3/11｜SEA Logo 休閒街頭、福岡限定色", "remind": "11:00–19:00｜離赤坂站最近，適合當起點"}, {"id": "S09", "cat": "逛街購物", "name": "Nigel Cabourn", "area": "大名南側", "note": "英式軍裝、工裝復刻", "remind": "週三休（3/10 不要排）｜11:00–19:00"}, {"id": "S10", "cat": "逛街購物", "name": "Supreme", "area": "大名北側｜赤坂站步行約 5 分", "note": "Box Logo、當季聯名", "remind": "11:00–20:00｜新品發售日可能排隊"}, {"id": "S11", "cat": "逛街購物", "name": "HYSTERIC GLAMOUR", "area": "大名北側｜赤坂站步行約 5 分", "note": "搖滾印花、復古丹寧", "remind": "11:00–20:00｜與 Supreme 同街區"}, {"id": "S12", "cat": "逛街購物", "name": "Carhartt WIP", "area": "大名南側｜天神南站步行約 8 分", "note": "Detroit 夾克、Double Knee 工裝褲", "remind": "11:00–20:00｜與 Nigel Cabourn 同區塊"}, {"id": "S13", "cat": "逛街購物", "name": "A BATHING APE", "area": "大名北側｜赤坂站步行約 6 分", "note": "猿人頭迷彩、Shark 連帽外套", "remind": "11:00–19:00｜19:00 關門，排下午前段"}, {"id": "S14", "cat": "逛街購物", "name": "HOODS（NEIGHBORHOOD・WTAPS）", "area": "大名北側｜赤坂站步行約 6 分", "note": "NEIGHBORHOOD × WTAPS 雙品牌", "remind": "11:00–19:00（參考）｜與 BAPE 相鄰"}, {"id": "S15", "cat": "逛街購物", "name": "nanamica", "area": "大名中段｜天神站步行約 8 分", "note": "GORE-TEX 機能時裝，北面紫標在這間", "remind": "11:00–19:00"}, {"id": "S16", "cat": "逛街購物", "name": "THE NORTH FACE", "area": "大名中段｜天神站步行約 8 分", "note": "戶外機能、日本限定款", "remind": "11:00–21:00（參考）｜營業較晚，可排當天最後"}, {"id": "S17", "cat": "逛街購物", "name": "STÜSSY", "area": "天神｜天神站步行約 5 分", "note": "草案 3/10｜美式滑板街頭、福岡 Chapter 限定款", "remind": "11:00–19:00｜與 LHP 步行 2–3 分"}, {"id": "S18", "cat": "逛街購物", "name": "LHP", "area": "天神｜天神站步行約 4 分", "note": "草案 3/10｜前衛街頭多品牌選物", "remind": "11:00–20:00（參考）"}, {"id": "S19", "cat": "逛街購物", "name": "BEAMS", "area": "博多站 AMU PLAZA 直結", "note": "草案 3/8、3/13｜日系選物、BEAMS PLUS", "remind": "10:00–20:00｜天神 PARCO 2/28 閉館，改去博多站"}, {"id": "S20", "cat": "逛街購物", "name": "FREAK'S STORE", "area": "博多站 AMU PLAZA 直結", "note": "草案 3/8、3/13｜美式休閒、戶外聯名", "remind": "10:00–20:00｜天神 PARCO 2/28 閉館，改去博多站"}, {"id": "S21", "cat": "逛街購物", "name": "博多運河城 Canal City", "area": "飯店步行約 8 分", "note": "原行程 Day5 下午｜服飾、球鞋、雜貨，整點水舞秀", "remind": ""}, {"id": "S22", "cat": "逛街購物", "name": "博多站伴手禮（博多阪急 B1・AMU PLAZA・DEITOS）", "area": "博多站｜飯店步行約 4 分", "note": "原行程 Day6・草案 3/13｜明太子、甘王草莓禮盒、九州清酒（田中六五）", "remind": "週六人潮多，10:00 開門先買"}, {"id": "S23", "cat": "逛街購物", "name": "天神地下街", "area": "天神", "note": "草案 3/12 補逛備案｜雨天也好逛的地下商店街", "remind": ""}, {"id": "A01", "cat": "景點", "name": "日田站・里維兵長銅像", "area": "日田｜高速巴士ひた號 博多→日田約 1 小時 50 分（單程最高 ¥1,980）", "note": "進擊的巨人巡禮・草案 3/9｜站前拍照，觀光案內所集合；日田一日遊兩人約 ¥34,500（不含餐飲）", "remind": "免費｜回程巴士先查詢並預約"}, {"id": "A02", "cat": "景點", "name": "大山水壩・三人銅像", "area": "日田｜日田站車程約 20 分", "note": "進擊的巨人巡禮・草案 3/9｜少年期艾連、米卡莎、阿爾敏銅像", "remind": "觀光計程車需向日田市觀光協會預約（基本 ¥15,400）"}, {"id": "A03", "cat": "景點", "name": "山丘上的樹（田来原美しい森づくり公園）", "area": "日田｜大山水壩再約 15 分", "note": "進擊的巨人巡禮・草案 3/9｜動畫經典場景", "remind": "包車含此站為 ¥22,660"}, {"id": "A04", "cat": "景點", "name": "進擊的巨人博物館 本館", "area": "日田｜再約 25 分", "note": "進擊的巨人巡禮・草案 3/9｜原畫、作者手記、作畫桌", "remind": "門票 ¥500"}, {"id": "A05", "cat": "景點", "name": "進擊的巨人博物館 ANNEX", "area": "日田｜再約 20 分", "note": "進擊的巨人巡禮・草案 3/9｜沉浸式漫畫展、限定商品", "remind": "門票 ¥700｜結束後計程車回日田站"}, {"id": "A06", "cat": "景點", "name": "豆田町散步＋日田炒麵", "area": "日田", "note": "草案 3/9｜老街散步、吃在地日田炒麵", "remind": "時間足夠再逛"}, {"id": "A07", "cat": "景點", "name": "太宰府天滿宮", "area": "天神搭西鐵約 35 分", "note": "原行程 Day2｜表參道現烤梅枝餅，3 月初有機會看到晚開梅花", "remind": "平日早上人最少"}, {"id": "A08", "cat": "景點", "name": "大濠公園", "area": "六本松步行約 15 分／空港線大濠公園站", "note": "原行程 Day3・草案 3/10｜環湖散步、湖畔咖啡", "remind": ""}, {"id": "A09", "cat": "景點", "name": "糸島夫婦岩", "area": "博多／天神車程約 45 分", "note": "原行程 Day3 備選｜半日海景", "remind": "看天氣決定"}, {"id": "A10", "cat": "景點", "name": "LaLaport 福岡・實體大鋼彈", "area": "博多站搭巴士約 15–20 分", "note": "原行程 Day5｜1:1 比例鋼彈立像合影，可順逛商場", "remind": ""}, {"id": "A11", "cat": "景點", "name": "住吉神社", "area": "飯店步行約 6 分", "note": "原行程 Day5 備選｜千年古社，靜謐參拜", "remind": ""}, {"id": "A12", "cat": "景點", "name": "櫛田神社・川端商店街", "area": "飯店步行約 12 分", "note": "草案 3/12｜博多總鎮守、山笠裝飾，接著逛老商店街", "remind": ""}];
 
     (function () {
       const CATS = ['餐廳', '逛街購物', '景點'];
@@ -2645,7 +2650,9 @@
         const unanimous = items.filter((it) => it.voters.length === M);
         const majority = items.filter((it) => it.voters.length * 2 > M);
 
-        let html = '<div class="wl-panel"><h3>總覽</h3><p class="sub">「多數想去」＝過半數成員選擇。' + (st.dirty ? '目前含你尚未儲存的選擇。' : '') + '</p><div class="wl-kpis">' +
+        let html = '<div class="wl-panel wl-export"><h3>交給 Gemini 排行程</h3><p class="sub">匯出投票結果、旅程限制與指定的 JSON 回覆格式。把 Gemini 回覆的 JSON 交回來，就能整理成正式行程。' + (st.dirty ? '<br>注意：目前含你尚未儲存的選擇，建議先儲存。' : '') + '</p>' +
+          '<div class="wl-export-acts"><button type="button" class="wl-btn-dark" id="wl-export-dl">下載 .md 檔</button><button type="button" class="filter-btn" id="wl-export-copy">複製全文</button></div></div>';
+        html += '<div class="wl-panel"><h3>總覽</h3><p class="sub">「多數想去」＝過半數成員選擇。' + (st.dirty ? '目前含你尚未儲存的選擇。' : '') + '</p><div class="wl-kpis">' +
           '<div class="wl-kpi"><b>' + filled.length + ' / ' + M + '</b><span>已填寫人數</span></div>' +
           '<div class="wl-kpi"><b>' + anyVote.length + '</b><span>至少 1 人想去</span></div>' +
           '<div class="wl-kpi"><b>' + majority.length + '</b><span>多數想去</span></div>' +
@@ -2754,6 +2761,117 @@
         if (st.dirty && !window.confirm('重新整理會保留你尚未儲存的勾選，只更新其他人的結果。繼續？')) return;
         refresh(false);
       });
+
+      /* ---------- 匯出給 AI（Gemini）規劃 ---------- */
+      function buildExport() {
+        const M = st.members.length;
+        const now = new Date();
+        const stamp = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        const items = st.items.map((it) => Object.assign({}, it, { voters: visibleMembers(it) }));
+        const cell = (s) => String(s || '').replace(/\|/g, '／').replace(/\n/g, ' ');
+        const L = [];
+        L.push('# 福岡 2027 行程規劃請求（願望清單投票結果）');
+        L.push('');
+        L.push('> 匯出時間：' + stamp + '（Asia/Taipei）｜成員 ' + M + ' 人：' + st.members.join('、'));
+        L.push('');
+        L.push('## 一、給 AI 的任務');
+        L.push('');
+        L.push('請你擔任福岡在地行程規劃師，根據下方「投票結果」與「固定限制」，排出 2027/3/8（一）～3/13（六）共 6 天的正式行程。');
+        L.push('');
+        L.push('規劃原則：');
+        L.push('1. 票數越高越優先排入；「全員一致」與「多數想去」（過半數）原則上都要排入，排不進去要在 unscheduled 說明原因。');
+        L.push('2. 0 票項目只在順路、補空檔時使用，不要主動塞滿。');
+        L.push('3. 嚴格避開每個項目的公休日與營業時間（見表格「公休與預約提醒」欄），不確定的標註「需確認」。');
+        L.push('4. 同一天的行程依區域聚集，減少來回；以博多站旁的飯店為基地。');
+        L.push('5. 每天正餐最多 2–3 餐＋1 個續攤／宵夜，不要排太滿；逛街區塊要留足時間（大名一帶建議 3–4 小時）。');
+        L.push('6. 項目一律用表格裡的「ID」對應，不要自創 ID；表格外的新地點 id 填 null，並在 note 寫明。');
+        L.push('7. 只回覆一個 JSON 程式碼區塊（```json … ```），前後不要有其他文字。格式見第四節。');
+        L.push('');
+        L.push('## 二、固定限制');
+        L.push('');
+        L.push('- 日期：2027/3/8（一）～3/13（六），' + M + ' 人同行');
+        L.push('- 住宿：ANA 皇冠假日酒店 福岡（ANA Crowne Plaza Fukuoka，博多站步行約 5 分），連住 5 晚；15:00 後入住、11:00 前退房');
+        L.push('- 去程：3/8 11:15 抵達福岡機場國際線，可搭國際線巴士直達博多站約 20 分');
+        L.push('- 回程：3/13 20:55 起飛，建議 18:00 前抵達國際線（2026/11 起免稅改成先付後退，出境前要先做退稅確認再託運），18:30 前完成報到');
+        L.push('- 日田（進擊的巨人）一日遊建議排平日，高速巴士ひた號 博多→日田約 1 小時 50 分，觀光計程車需預約');
+        L.push('- 天神 PARCO 已於 2/28 閉館；BEAMS、FREAK\'S STORE 改去博多站 AMU PLAZA');
+        L.push('- 週三：CHERRY、Nigel Cabourn 公休，大名逛街日不要排週三');
+        L.push('- 有成員不吃蝦蟹（壽司、割烹預約時需備註）');
+        L.push('');
+        L.push('## 三、投票結果');
+        L.push('');
+        CATS.forEach((c) => {
+          const list = items.filter((it) => it.cat === c).sort((a, b) => b.voters.length - a.voters.length || a.id.localeCompare(b.id));
+          L.push('### ' + c + '（' + list.length + ' 項）');
+          L.push('');
+          L.push('| ID | 名稱 | 票數 | 想去的成員 | 區域與交通 | 推薦亮點與備註 | 公休與預約提醒 |');
+          L.push('|---|---|---|---|---|---|---|');
+          list.forEach((it) => {
+            const tag = it.voters.length === M ? '（全員一致）' : (it.voters.length * 2 > M ? '（多數）' : '');
+            L.push('| ' + it.id + ' | ' + cell(it.name) + ' | ' + it.voters.length + '/' + M + tag + ' | ' + cell(it.voters.join('、') || '—') + ' | ' + cell(it.area) + ' | ' + cell(it.note) + ' | ' + cell(it.remind) + ' |');
+          });
+          L.push('');
+        });
+        L.push('## 四、回覆格式（必須完全遵守）');
+        L.push('');
+        L.push('只回覆一個 JSON 程式碼區塊，結構如下。欄位名稱用英文、內容用繁體中文；時間用 24 小時制 "HH:MM"；date 用 "YYYY-MM-DD"。');
+        L.push('');
+        L.push('- type 只能是：餐廳、逛街購物、景點、交通、住宿、其他');
+        L.push('- id：對應第三節的項目 ID（例 "D01"、"S08"、"A04"）；交通、住宿或表格外地點填 null');
+        L.push('- booking 只能是：需預約、現場候位、免預約、需確認');
+        L.push('- unscheduled：所有 1 票以上但沒排入的項目，都要列出並說明原因');
+        L.push('');
+        L.push('```json');
+        L.push(JSON.stringify({
+          format: 'fukuoka-plan-v1',
+          summary: '一句話說明整體安排思路',
+          days: [{
+            date: '2027-03-08',
+            weekday: '一',
+            title: '抵達日：博多站周邊＋西中洲夜',
+            area: '博多站 → 西中洲 → 中洲',
+            slots: [
+              { start: '11:15', end: '12:00', type: '交通', id: null, name: '福岡機場 → 博多站', note: '國際線巴士約 20 分', booking: '免預約' },
+              { start: '17:30', end: '19:30', type: '餐廳', id: 'D02', name: '三原豆腐店 本店', note: '晚餐；七隈線→天神南＋步行 7 分', booking: '需預約' }
+            ]
+          }],
+          unscheduled: [{ id: 'D11', name: 'Oro', votes: 1, reason: '週一公休，其他晚上已排滿' }],
+          booking_list: [{ id: 'D02', name: '三原豆腐店 本店', date: '2027-03-08', time: '17:30', method: 'TableCheck', priority: '建議' }],
+          notes: ['雨天備案：…']
+        }, null, 2));
+        L.push('```');
+        L.push('');
+        return L.join('\n');
+      }
+
+      function downloadExport() {
+        const md = buildExport();
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Fukuoka_Wishlist_for_Gemini.md';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        toast('已下載 Fukuoka_Wishlist_for_Gemini.md');
+      }
+      async function copyExport() {
+        const md = buildExport();
+        try {
+          await navigator.clipboard.writeText(md);
+          toast('已複製，直接貼到 Gemini 對話框');
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = md; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); toast('已複製，直接貼到 Gemini 對話框'); } catch (e2) { toast('無法複製，請改用下載'); }
+          ta.remove();
+        }
+      }
+      $('wl-stats-pane').addEventListener('click', (e) => {
+        if (e.target.closest('#wl-export-dl')) downloadExport();
+        if (e.target.closest('#wl-export-copy')) copyExport();
+      });
+
       $('wl-save').addEventListener('click', save);
       $('wl-revert').addEventListener('click', () => { resetDraftFromSaved(); renderAll(); toast('已還原成上次儲存的選擇'); });
       window.addEventListener('beforeunload', (e) => { if (st.dirty) { e.preventDefault(); e.returnValue = ''; } });
